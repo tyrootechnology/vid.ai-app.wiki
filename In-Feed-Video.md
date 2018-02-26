@@ -127,13 +127,13 @@ You can use these callbacks to know about the success or failure status and  tak
 
 TyrooSdkListener interface has following callback methods:
 
-```onSuccess(String status)```
+```onSuccess(String status, String placementId)```
 > Based on the validation of placement id, dynamic placement, package name etc. this method will return true if SDK is successfully initialized. In case of failure it will return false.
 
 ```onRenderingAds(Boolean status)```
 > This method is called when request for ads is under process.
 
-```onRenderedAds(Boolean status)```
+```onRenderedAds(Boolean status, String placementId)```
 > This method is called when request for ads is successfully completed and ads are available to be shown.
 
 ```onDisplayAds(Boolean status)```
