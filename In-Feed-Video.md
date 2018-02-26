@@ -13,25 +13,15 @@ To show video ads with header and footer minimum ```220dp``` height and ```200dp
 | Attribute Name | Description | 
 | -------------- | ------------- |
 | app:videoAutoPlay     | If set true, specifies that video ads automatically start playing when visible on screen. |
-
 | app:displayHeader     | If you want to show/hide header, set this attribute to true/false. |
-
 | app:displayFooter     | If you want to show/hide footer, set this attribute to true/false. |
-
 | app:headerTextColor   | If you want to change the text color of the header bar, you can set it by using this attribute |
-
 | app:headerTextSize    | You can change the Header text size using the this attribute. |
-
 | app:footerTextColor    | If you want to change the text color of the footer bar, you can set it by using this attribute |
-
 | app:footerTextSize    | If you want to change the text color of the footer bar, you can set it by using this attribute |
-
 | app:showActionButton  | If you want to show/hide action button inside footer bar you can set it to true/false |
-
 | app:tapToFullscreen   | If set true, video always open in full screen mode (applicable in case of videoAutoPlay is set to false) |
-
 | app:textFont          |  | You can also change the Header and Footer text font style using this attribute. To change font you should place the ```.ttf``` file in assets folder of the app module and pass the name of that ttf file into textFont attribute. |
-
 | android:background  | By default AdView widget background color is transparent, so you can set its background color by using standard attribute ```background```. |
 
 ### Step 1. Add AdView to the layout 
