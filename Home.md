@@ -6,9 +6,6 @@ These instructions will get you a copy of the project up and running on your loc
 
 For more information please see [the website](http://www.tyroo.com/)
 
-## Changelog
-To see what has changed in recent versions of VID.AI SDK for Android, see the [CHANGELOG](CHANGELOG.md).
-
 ## How Does Video Monetisation Work
 Video Content consumption is growing on mobile and advertisers are spending huge dollar on video advertising. 50% of these videos are consumed on mobile. Focus on short format video has also increased as the average human span attention is less than 8 sec. Also there is in an interesting insight about video consumption, 98% of time Phones are used in portrait mode while consuming videos. Our video content cloud SDK gives access to Short format vertical and horizontal videos.Our Android native video player embedded in SDK supports VAST 4.0, VAST 3.0 and VAST 2.0 Inline Linear Ads.
 
@@ -143,6 +140,3 @@ At Tyroo we're massive believers in feedback! Here are some common ways to share
   - Posting issue/question/enhancement on our [issues page](https://github.com/tyrootechnology/vid.ai-app/issues).
   - Email us: support@tyroo.com
   
-
-## ProGuard Rules
-If you are using ProGuard you might need to add these [PROGUARD RULES](PROGUARD_RULES.md):
