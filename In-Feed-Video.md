@@ -21,13 +21,13 @@ To show video ads with header and footer minimum ```220dp``` height and ```200dp
 | app:footerTextSize    | If you want to change the text color of the footer bar, you can set it by using this attribute |
 | app:showActionButton  | If you want to show/hide action button inside footer bar you can set it to true/false |
 | app:tapToFullscreen   | If set true, video always open in full screen mode (applicable in case of videoAutoPlay is set to false) |
-| app:textFont          |  | You can also change the Header and Footer text font style using this attribute. To change font you should place the ```.ttf``` file in assets folder of the app module and pass the name of that ttf file into textFont attribute. |
+| app:textFont | You can also change the Header and Footer text font style using this attribute. To change font you should place the ```.ttf``` file in assets folder of the app module and pass the name of that ttf file into textFont attribute. |
 | android:background  | By default AdView widget background color is transparent, so you can set its background color by using standard attribute ```background```. |
 
 ### Step 1. Add AdView to the layout 
-The first step toward displaying an In-feed video ad, You need to add ```com.tyroo.tva.sdk.AdView``` element to your xml layout and later you have to pass the instance of this AdView layout class in ```setAdViewLayout(adViewLayout)``` method.
+The first step toward displaying an In-feed video ad, You need to add `com.tyroo.tva.sdk.AdView` element to your xml layout and later you have to pass the instance of this AdView layout class in `setAdViewLayout(adViewLayout)` method.
 
-```
+```xml
 <com.tyroo.tva.sdk.AdView
         android:id="@+id/adView"
         android:layout_width="match_parent"
