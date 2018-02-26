@@ -117,7 +117,7 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
 
 ```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk Constructor.```
 
-#### Step 4: Implement SDK Listener
+### Step 4: Implement SDK Listener
 
 To be notified of SDK ads lifecycle events, you must implement `TyrooVidAiSdk.TyrooSdkListener`. `TyrooSdkListener` is an interface in the `TyrooVidAiSdk` class that contains five callback methods. These methods will be called by the SDK when a state has changed: after successful SDK integration, after successful or unsuccessful ad render, after successful or unsuccessful ad display and on failure because of any other reason.
 
