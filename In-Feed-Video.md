@@ -1,17 +1,59 @@
-## Prerequisite for rendering video ads
+## Prerequisite for rendering in-feed video ads
 
 In order to display video ads at a certain placement, following methods need to be called. In case you have two placements inside an application where you want to display ads, then the entire set of methods need to be called again with the new placement id.
 
+"In-Feed video" ad format consists of multimedia object with Header and Footer. Header contains title of the ad and footer contains description and call to action of the ad assets.
 
+In-Feed requires minimum ```150dp``` height and ```200dp``` width(Without header and footer).
+
+To show video ads with header and footer minimum ```220dp``` height and ```200dp``` width is required.
+
+#### Additional Feature and Customization:
+
+| Attribute Name | Description | 
+| -------------- | ------------- |
+| app:videoAutoPlay     | If set true, specifies that video ads automatically start playing when visible on screen. |
+
+| app:displayHeader     | If you want to show/hide header, set this attribute to true/false. |
+
+| app:displayFooter     | If you want to show/hide footer, set this attribute to true/false. |
+
+| app:headerTextColor   | If you want to change the text color of the header bar, you can set it by using this attribute |
+
+| app:headerTextSize    | You can change the Header text size using the this attribute. |
+
+| app:footerTextColor    | If you want to change the text color of the footer bar, you can set it by using this attribute |
+
+| app:footerTextSize    | If you want to change the text color of the footer bar, you can set it by using this attribute |
+
+| app:showActionButton  | If you want to show/hide action button inside footer bar you can set it to true/false |
+
+| app:tapToFullscreen   | If set true, video always open in full screen mode (applicable in case of videoAutoPlay is set to false) |
+
+| app:textFont          |  | You can also change the Header and Footer text font style using this attribute. To change font you should place the ```.ttf``` file in assets folder of the app module and pass the name of that ttf file into textFont attribute. |
+
+| android:background  | By default AdView widget background color is transparent, so you can set its background color by using standard attribute ```background```. |
 
 ### Step 1. Add AdView to the layout 
 The first step toward displaying an In-feed video ad, You need to add ```com.tyroo.tva.sdk.AdView``` element to your xml layout and later you have to pass the instance of this AdView layout class in ```setAdViewLayout(adViewLayout)``` method.
 
 ```
 <com.tyroo.tva.sdk.AdView
-    android:id="@+id/adView"
-    android:layout_height="match_parent"
-    android:layout_width="match_parent"/>
+        android:id="@+id/adView"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_alignParentBottom="true"
+        android:visibility="visible"
+        app:videoAutoPlay="true"
+        app:tapToFullscreen="false"
+        app:displayFooter="true"
+        app:displayHeader="true"
+        app:footerTextColor="@color/tvaColorPrimary"
+        app:footerTextSize="13sp"
+        app:headerTextColor="@color/tvaColorPrimary"
+        app:headerTextSize="15sp"
+        app:showActionButton="true"
+        app:textFont="roboto.ttf" />
 ```
 
 
