@@ -4,9 +4,9 @@ In order to display video ads at a certain placement, following methods need to 
 
 "In-Feed video" ad format consists of multimedia object with Header and Footer. Header contains title of the ad and footer contains description and call to action of the ad assets.
 
-In-Feed requires minimum ```150dp``` height and ```200dp``` width(Without header and footer).
+In-Feed requires minimum `150dp` height and `200dp` width(Without header and footer).
 
-To show video ads with header and footer minimum ```220dp``` height and ```200dp``` width is required.
+To show video ads with header and footer minimum `220dp` height and `200dp` width is required.
 
 #### Additional Feature and Customization:
 
@@ -21,8 +21,8 @@ To show video ads with header and footer minimum ```220dp``` height and ```200dp
 | app:footerTextSize    | If you want to change the text color of the footer bar, you can set it by using this attribute |
 | app:showActionButton  | If you want to show/hide action button inside footer bar you can set it to true/false |
 | app:tapToFullscreen   | If set true, video always open in full screen mode (applicable in case of videoAutoPlay is set to false) |
-| app:textFont | You can also change the Header and Footer text font style using this attribute. To change font you should place the ```.ttf``` file in assets folder of the app module and pass the name of that ttf file into textFont attribute. |
-| android:background  | By default AdView widget background color is transparent, so you can set its background color by using standard attribute ```background```. |
+| app:textFont | You can also change the Header and Footer text font style using this attribute. To change font you should place the `.ttf` file in assets folder of the app module and pass the name of that `ttf` file into textFont attribute. |
+| android:background  | By default AdView widget background color is transparent, so you can set its background color by using standard attribute `background`. |
 
 ### Step 1. Add AdView to the layout 
 The first step toward displaying an In-feed video ad, You need to add `com.tyroo.tva.sdk.AdView` element to your xml layout and later you have to pass the instance of this AdView layout class in `setAdViewLayout(adViewLayout)` method.
@@ -50,7 +50,7 @@ The first step toward displaying an In-feed video ad, You need to add `com.tyroo
 ### Step 2: Create an instance of AdView
 
 
-Open your Java Activity file and create an instance of ```AdView```
+Open your Java Activity file and create an instance of `AdView`
 
 
 ```Java
@@ -76,7 +76,7 @@ protected void onCreate(Bundle savedInstanceState) {
 
 ### Step 3: Initialize Vid.AI SDK
 
-After creating ```AdView``` instance, you need to initialize Vid.AI SDK before display ads. You need to create an instance of ```TyrooVidAiSdk``` class and implement ```TyrooVidAiSdk.TyrooSdkListener ``` in Activity or Fragment. A developer can decide whether he wants to use an ```Activity``` or ```Fragment```.
+After creating `AdView` instance, you need to initialize Vid.AI SDK before display ads. You need to create an instance of `TyrooVidAiSdk` class and implement `TyrooVidAiSdk.TyrooSdkListener` in Activity or Fragment. A developer can decide whether he wants to use an `Activity` or `Fragment`.
 
 
 Here is the example how you can initialize the Vid.ai SDK.
@@ -119,7 +119,7 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
 
 #### Step 4: Implement SDK Listener
 
-To be notified of SDK ads lifecycle events, you must implement ```TyrooVidAiSdk.TyrooSdkListener ```. ```TyrooSdkListener ``` is an interface in the TyrooVidAiSdk class that contains five callback methods. These methods will be called by the SDK when a state has changed: after successful SDK integration, after successful or unsuccessful ad render, after successful or unsuccessful ad display and on failure because of any other reason.
+To be notified of SDK ads lifecycle events, you must implement `TyrooVidAiSdk.TyrooSdkListener`. `TyrooSdkListener` is an interface in the `TyrooVidAiSdk` class that contains five callback methods. These methods will be called by the SDK when a state has changed: after successful SDK integration, after successful or unsuccessful ad render, after successful or unsuccessful ad display and on failure because of any other reason.
 
 
 You can use these callbacks to know about the success or failure status and  take appropriate actions at your end.For example, in case of failure ( because of no ad response ), you may want to show appropriate messages to the end user.
@@ -145,7 +145,7 @@ TyrooSdkListener interface has following callback methods:
 
 ### Step 5: Display Ads
 
-To display ads app developer needs to call ```displayAds()``` method of the ```TyrooVidAiSdk``` instance. Make sure deveoper has passed adView layout object as a parameter in ```setAdViewLayout(adView)``` method of the ```TyrooVidAISdk``` class. The method ```displayAds()``` should be called after the ```onRenderedAds``` event has been generated by the SDK with true status.
+To display ads app developer needs to call `displayAds()` method of the `TyrooVidAiSdk` instance. Make sure deveoper has passed adView layout object as a parameter in `setAdViewLayout(adView)` method of the `TyrooVidAISdk` class. The method `displayAds()` should be called after the `onRenderedAds` event has been generated by the SDK with true status.
 
 
 For example :
@@ -159,14 +159,14 @@ public void onRenderedAds(Boolean status) {
 }
 ```
 
-``` Note: It is highly recommended to call tyrooVidAiSdk.displayAds() method after onRenderedAds() method of the SDK listener with true status. onRenderedAds() method signifies that the video ad request has successfully received a response.```
+``` Note: It is highly recommended to call `tyrooVidAiSdk.displayAds()` method after `onRenderedAds()` method of the SDK listener with true status. `onRenderedAds()` method signifies that the video ad request has successfully received a response.```
 
 
 Here is a simple implementation of the listener methods:
 
 ```java
 @Override
-public void onSuccess(String message) {
+public void onSuccess(String message, String placementId) {
     Log.d("MainActivity", "onSuccess: " + message);
 }
 @Override
@@ -174,7 +174,7 @@ public void onRenderingAds(Boolean status) {
     Log.d("MainActivity", "onRenderingAds: " + Boolean.toString(status));
 }
 @Override
-public void onRenderedAds(Boolean status) {
+public void onRenderedAds(Boolean status, String placementId) {
     Log.d("MainActivity", "onRenderedAds: " + Boolean.toString(status));
      //Always call the displayAds method after onRenderedAds success true
 
@@ -202,7 +202,7 @@ You need to destroy SDK instance to prevent memory leaks whenever the user exits
 @Override
 protected void onDestroy() {
 	adView.removeAllViews();
-	TyrooVidAiSdk.flush();
+	tyrooVidAiSdk.flush();
 	super.onDestroy();
 }
 ```
