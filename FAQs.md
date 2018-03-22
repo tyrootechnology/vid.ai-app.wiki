@@ -50,10 +50,15 @@ Package name required for initialising the SDK is same as the package name of yo
 
 ### How many ad formats are available ?
 There are four ad formats available:
+
 1.Interstitial
+
 2.OfferWall
+
 3.InVideoFeed
+
 4.Carousel
+
 
 
 ### Do I need AdView xml element in case of interstitial Ads? 
@@ -61,7 +66,8 @@ No, In case of Interstitial Ads AdView is not required.
 
 
 ### How i can customise the InVideoFeed ad format ?
-To customise the InVideoFeed ad format you can follow this link : 
+To customise the InVideoFeed ad format you can follow this link :
+https://github.com/tyrootechnology/vid.ai-app/wiki/In-Feed-Video#additional-feature-and-customization 
 
 
 ### For InVideoFeed ad format, Is there any minimum size dimension required?
@@ -73,11 +79,11 @@ You can email us for your queries and issues at support@tyroo.com or can use git
 
 
 ### How can I preload the ads?
-See the guidelines(link) for preload ads.
+See the [guidelines](https://github.com/tyrootechnology/vid.ai-app/wiki/In-Feed-Video#step-1-preload-video-ads) for preload ads.
 
 
 ### How can I cache the video ads?
-To pre-cache the video ads or files you can set the enableCaching(true) method of the TyrooVidAiSdk class at the time of integration.
+To pre-cache the video ads or files you can set the ```enableCaching(true)``` method of the ```TyrooVidAiSdk``` class at the time of integration.
 
 
 ### What exactly do enableCaching(true/false) method?
