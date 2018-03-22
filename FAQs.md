@@ -5,7 +5,7 @@ No, It is available for Android Only.
 ### Where can I download the Tyroo Vid.Ai SDK?
 To download the Vid.Ai SDK, click one of the following links:
 https://github.com/tyrootechnology/vid.ai-app
-http://wiki.tyroo.com/index.php/Vid.AI_SDK_Version_1.0.6
+http://wiki.tyroo.com/index.php/Vid.AI_SDK_Version_1.1.1
 
 
 ### Where can I go for help with integrating the SDK?
@@ -19,15 +19,15 @@ Before releasing your app to the store, it’s highly important that you test th
 ### Is there any other gradle dependency required to display ads ?
 Yes, to display ads you need to add following dependencies:
 
- 1.Picasso
+ 1.Picasso - v2.5.2
 
- 2.Gson
+ 2.Gson - v2.8.2
 
- 3.Okhttp
+ 3.Okhttp - v3.10.0
 
- 4.Okio
+ 4.Okio - v1.14.0
 
- 5.RecyclerView
+ 5.RecyclerView - v25.3.1
 
 
 
