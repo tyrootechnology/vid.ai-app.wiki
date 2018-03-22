@@ -13,23 +13,31 @@ You can email us at support@tyroo.com
 
 
 ### How can I test integration is working correctly before release app ?
-Before releasing your app to the store, it’s highly important that you test the integration is working properly. Please read through our guide on how you can test your implementation.
+Before releasing your app to the store, it’s highly important that you test the integration is working properly. Please read through our [guide](https://github.com/tyrootechnology/vid.ai-app) on how you can test your implementation.
 
 
 ### Is there any other gradle dependency required to display ads ?
 Yes, to display ads you need to add following dependencies:
+
  1.Picasso
+
  2.Gson
+
  3.Okhttp
+
  4.Okio
+
  5.RecyclerView
+
 
 
 ### What permissions does our SDK require ?
 Internet and write_external_storage permissions are required.
 For example:
+```xml
 <uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />```
+
 
 ### What is AdView component?
 AdView is XML UI element where you will actually see the ads.
