@@ -2,7 +2,7 @@
 
 In order to display video ads at a certain placement, following methods need to be called. In case you have two placements inside an application where you want to display ads, then the entire set of methods need to be called again with the new placement id.
 
-### Step 1: Initialize Vid.AI SDK
+### Step 1: Initialize Vid.AI SDK and Display Ads
 
 To show Interstitial video ads you need to initialize Vid.AI SDK before display ads. You need to create an instance of `TyrooVidAiSdk` class and implement `TyrooVidAiSdk.TyrooAdListener` in Activity or Fragment. A developer can decide whether he wants to use an `Activity` or `Fragment`.
 
@@ -79,7 +79,7 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
 
 ```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk Constructor.```
 
-### Step 4: Destroy SDK instance when user exits screen
+### Step 2: Destroy SDK instance when user exits screen
 
 You need to destroy SDK instance to prevent memory leaks whenever the user exits the ad screen.
 
