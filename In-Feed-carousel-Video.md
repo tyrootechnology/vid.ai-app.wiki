@@ -77,7 +77,7 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
 
     @Override
     public void onAdLoaded(String placementId) {
-        Log.d("DiscoverWallActivity", "onAdLoaded: " + placementId);
+        Log.d(TAG, "onAdLoaded: " + placementId);
     }
 
     @Override
