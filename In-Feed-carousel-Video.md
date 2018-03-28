@@ -23,7 +23,7 @@ import com.tyroo.tva.sdk.AdView;
 
 .....
 
-public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooSdkListener {
+public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooAdListener {
 
 private AdView adView;
 
