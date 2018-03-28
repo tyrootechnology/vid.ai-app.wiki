@@ -39,7 +39,7 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 
 
-### Step 3: Initialize Vid.AI SDK
+### Step 3: Initialize Vid.AI SDK and Display Ads
 
 After creating `AdView` instance, you need to initialize Vid.AI SDK before display ads. You need to create an instance of `TyrooVidAiSdk` class and implement `TyrooVidAiSdk.TyrooAdListener` in Activity or Fragment. A developer can decide whether he wants to use an `Activity` or `Fragment`.
 
