@@ -146,16 +146,16 @@ TyrooAdListener interface has following callback methods:
 ```onAdOpened()```
 > This method is Called when an ad opens and start playing on user screen.
 
-```onAdClosed(Boolean status)```
+```onAdClosed()```
 > This method is called when ad disappear from user screen.
 
-```onAdCompleted(Boolean status)```
+```onAdCompleted()```
 > This method is called when ad played and successfully completed.
 
-```onAdClicked(Boolean status)```
+```onAdClicked()```
 > Called when a click is recorded for an ad..
 
-```onAdLeftApplication(Boolean status)```
+```onAdLeftApplication()```
 > Called when an ad leaves the application (e.g., to go to the browser).
 
 ```onFailure(String errorMsg)```
