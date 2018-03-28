@@ -1,4 +1,4 @@
-## Prerequisite for rendering in-feed video ads
+## Prerequisite for rendering In-Feed video ads
 
 In order to display video ads at a certain placement, following methods need to be called. In case you have two placements inside an application where you want to display ads, then the entire set of methods need to be called again with the new placement id.
 
@@ -35,36 +35,18 @@ Example 2:- If a publisher wish to display ads once the user has finished editin
 
 
 ```Java
-private void preloadAds() {
-        try {
-            tyrooVidAiSdk = new TyrooVidAiSdk(getApplicationContext(), new TyrooVidAiSdk.TyrooSdkListener() {
-                @Override
-                public void onSuccess(String s, String s1) {
-                }
-                @Override
-                public void onRenderingAds(Boolean aBoolean) {
-                }
-                @Override
-                public void onRenderedAds(Boolean aBoolean, String s) {
-                }
-                @Override
-                public void onDisplayAds(Boolean aBoolean) {
-                }
-                @Override
-                public void onFailure(String s) {
-                }
-            });
+private void preLoadRequest() {
+        TyrooVidAiSdk.preLoadAds(getApplicationContext(), "PLACEMENT_ID", "PACKAGE_NAME", true, new TyrooVidAiSdk.AdPreloadListener() {
+            @Override
+            public void onPreloadSuccess(String placementId) {
+                Log.d(TAG, "onPreloadSuccess: "+placementId);
+            }
 
-            ttyrooVidAiSdk = new TyrooVidAiSdk(getApplicationContext(), this);
-            tyrooVidAiSdk.setPlacementId(placementId); //Your Placement ID as a String
-            tyrooVidAiSdk.setDynamicPlacement(true);// Always set as true
-            tyrooVidAiSdk.setPackageName(packageName); // Your application package name
-            tyrooVidAiSdk.enableCaching(true); //set it true for preload videos file
-            tyrooVidAiSdk.validate();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+            @Override
+            public void onPreloadError(String errorMsg) {
+                Log.e(TAG,"onPreloadError: "+errorMsg);
+            }
+        });
     }
 ```
 
@@ -101,7 +83,7 @@ import com.tyroo.tva.sdk.AdView;
 
 .....
 
-public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooSdkListener {
+public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooAdListener {
 
 private AdView adView;
 
@@ -117,9 +99,9 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 
 
-### Step 4: Initialize Vid.AI SDK
+### Step 4: Initialize Vid.AI SDK and Display Ads
 
-After creating `AdView` instance, you need to initialize Vid.AI SDK before display ads. You need to create an instance of `TyrooVidAiSdk` class and implement `TyrooVidAiSdk.TyrooSdkListener` in Activity or Fragment. A developer can decide whether he wants to use an `Activity` or `Fragment`.
+After creating `AdView` instance, you need to initialize Vid.AI SDK before display ads. You need to create an instance of `TyrooVidAiSdk` class and implement `TyrooVidAiSdk.TyrooAdListener` in Activity or Fragment. A developer can decide whether he wants to use an `Activity` or `Fragment`.
 
 
 Here is the example how you can initialize the Vid.ai SDK.
@@ -129,7 +111,7 @@ import com.tyroo.tva.sdk.AdView;
 import com.tyroo.tva.sdk.TyrooVidAiSdk;
 
 
-public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooSdkListener {
+public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooAdListener {
 
      private AdView adView;
      private TyrooVidAiSdk tyrooVidAiSdk;
@@ -144,100 +126,61 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
 
     private void initTyrooVidAiSdk() {
         try {
-            tyrooVidAiSdk = new TyrooVidAiSdk(getApplicationContext(), this);
-            tyrooVidAiSdk.setPlacementId(placementId); //Your Placement ID as a String
-	    tyrooVidAiSdk.setAdViewLayout(adView); //AdView Layout parameter as object
-            tyrooVidAiSdk.setDynamicPlacement(true);// Always set as true
-            tyrooVidAiSdk.setPackageName(packageName); // Your application package name
+            tyrooVidAiSdk = TyrooVidAiSdk.initialize(getApplicationContext(), "PLACEMENT_ID", "PACKAGE_NAME", this);
+            tyrooVidAiSdk.setAdViewLayout(adView); //AdView Layout parameter as object
             tyrooVidAiSdk.enableCaching(true); //set it true for preload videos file
-            tyrooVidAiSdk.validate();
+            tyrooVidAiSdk.loadAds(); //
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public void onAdLoaded(String placementId) {
+        Log.d(TAG, "onAdLoaded: " + placementId);
+    }
+
+    @Override
+    public void onAdDisplayed() {
+        Log.d(TAG, "onAdDisplayed");
+    }
+
+    @Override
+    public void onAdOpened() {
+        Log.d(TAG, "onAdOpened");
+    }
+
+    @Override
+    public void onAdClosed() {
+        Log.d(TAG, "onAdClosed");
+    }
+
+    @Override
+    public void onAdCompleted() {
+        Log.d(TAG, "onAdCompleted");
+    }
+
+    @Override
+    public void onAdClicked() {
+        Log.d(TAG, "onAdClicked");
+    }
+
+    @Override
+    public void onAdLeftApplication() {
+        Log.d(TAG, "onAdLeftApplication");
+    }
+
+    @Override
+    public void onFailure(String errorMsg) {
+        Log.e(TAG, "onFailure: " + errorMsg);
+    }
+}
  ```  
 
 
-```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk Constructor.```
+```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk.initialize() method.```
 
-### Step 5: Implement SDK Listener
-
-To be notified of SDK ads lifecycle events, you must implement `TyrooVidAiSdk.TyrooSdkListener`. `TyrooSdkListener` is an interface in the `TyrooVidAiSdk` class that contains five callback methods. These methods will be called by the SDK when a state has changed: after successful SDK integration, after successful or unsuccessful ad render, after successful or unsuccessful ad display and on failure because of any other reason.
-
-
-You can use these callbacks to know about the success or failure status and  take appropriate actions at your end.For example, in case of failure ( because of no ad response ), you may want to show appropriate messages to the end user.
-
-
-TyrooSdkListener interface has following callback methods:
-
-```onSuccess(String status, String placementId)```
-> Based on the validation of placement id, dynamic placement, package name etc. this method will return true if SDK is successfully initialized. In case of failure it will return false.
-
-```onRenderingAds(Boolean status)```
-> This method is called when request for ads is under process.
-
-```onRenderedAds(Boolean status, String placementId)```
-> This method is called when request for ads is successfully completed and ads are available to be shown.
-
-```onDisplayAds(Boolean status)```
-> This method is called when ads are successfully displayed on user screen.
-
-```onFailure(String errorMsg)```
-> This method is called when a request to fetch ads fails. The status message indicating the reason for failure is available as parameters.
-
-
-### Step 6: Display Ads
-
-To display ads app developer needs to call `displayAds()` method of the `TyrooVidAiSdk` instance. Make sure deveoper has passed adView layout object as a parameter in `setAdViewLayout(adView)` method of the `TyrooVidAISdk` class. The method `displayAds()` should be called after the `onRenderedAds` event has been generated by the SDK with true status.
-
-
-For example :
-
-```java
-@Override
-public void onRenderedAds(Boolean status) {
-    if (status){
-       	tyrooVidAiSdk.displayAds();
-    }
-}
-```
-
-``` Note: It is highly recommended to call `tyrooVidAiSdk.displayAds()` method after `onRenderedAds()` method of the SDK listener with true status. `onRenderedAds()` method signifies that the video ad request has successfully received a response.```
-
-
-Here is a simple implementation of the listener methods:
-
-```java
-@Override
-public void onSuccess(String message, String placementId) {
-    Log.d("MainActivity", "onSuccess: " + message);
-}
-@Override
-public void onRenderingAds(Boolean status) {
-    Log.d("MainActivity", "onRenderingAds: " + Boolean.toString(status));
-}
-@Override
-public void onRenderedAds(Boolean status, String placementId) {
-    Log.d("MainActivity", "onRenderedAds: " + Boolean.toString(status));
-     //Always call the displayAds method after onRenderedAds success true
-
-     if (status){
-       tyrooVidAiSdk.displayAds();
-   }
-}
-@Override
-public void onDisplayAds(Boolean status) {
-    Log.d("MainActivity", "onDisplayAds: " + Boolean.toString(status))   
-}
-@Override
-public void onFailure(String errorMsg) {
-    Log.e("MainActivity", "onFailure: " + errorMsg);
-}
-```
-
-
-
-### Step 7: Destroy SDK instance when user exits screen
+### Step 5: Destroy SDK instance when user exits screen
 
 You need to destroy SDK instance to prevent memory leaks whenever the user exits the ad screen.
 
@@ -249,3 +192,31 @@ protected void onDestroy() {
 	super.onDestroy();
 }
 ```
+
+### TyrooVidAiSdk.TyrooAdListener Method Summary
+
+TyrooAdListener interface has following callback methods:
+
+```onAdLoaded(String placementId)```
+> Called when integration success and ads received.
+
+```onAdDisplayed()```
+> This method is called when ads are successfully displayed on user screen.
+
+```onAdOpened()```
+> This method is Called when an ad opens and start playing on user screen.
+
+```onAdClosed()```
+> This method is called when ad disappear from user screen.
+
+```onAdCompleted()```
+> This method is called when ad played and successfully completed.
+
+```onAdClicked()```
+> Called when a click is recorded for an ad..
+
+```onAdLeftApplication()```
+> Called when an ad leaves the application (e.g., to go to the browser).
+
+```onFailure(String errorMsg)```
+> This method is called when a request to fetch ads fails. The status message indicating the reason for failure is available as parameters.
