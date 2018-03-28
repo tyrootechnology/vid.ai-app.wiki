@@ -77,7 +77,7 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
  ```  
 
 
-```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk Constructor.```
+```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk.initialize() method.```
 
 ### Step 2: Destroy SDK instance when user exits screen
 
