@@ -2,7 +2,33 @@
 
 In order to display video ads at a certain placement, following methods need to be called. In case you have two placements inside an application where you want to display ads, then the entire set of methods need to be called again with the new placement id.
 
-### Step 1: Initialize Vid.AI SDK and Display Ads
+### Step 1. PreLoad Video Ads
+Publishers can pre-load the Video Ads to reduce the load time of the ads. 
+
+Publisher needs to decide where to pre load the ads based on the users actions/events. 
+
+Example 1- If a publisher wish to display the video ads on home screen of the application. In such cases, a publisher should pre-laod the video ads in application class or main activity or any event that occurs before the loading of home screen.
+
+Example 2:- If a publisher wish to display ads once the user has finished editing a video or an image, in such cases publisher can do preloading of ads when the user has just started the editing event.
+
+
+```Java
+private void preLoadRequest() {
+        TyrooVidAiSdk.preLoadAds(getApplicationContext(), "PLACEMENT_ID", "PACKAGE_NAME", true, new TyrooVidAiSdk.AdPreloadListener() {
+            @Override
+            public void onPreloadSuccess(String placementId) {
+                Log.d(TAG, "onPreloadSuccess: "+placementId);
+            }
+
+            @Override
+            public void onPreloadError(String errorMsg) {
+                Log.e(TAG,"onPreloadError: "+errorMsg);
+            }
+        });
+    }
+```
+
+### Step 2: Initialize Vid.AI SDK and Display Ads
 
 To show Interstitial video ads you need to initialize Vid.AI SDK before display ads. You need to create an instance of `TyrooVidAiSdk` class and implement `TyrooVidAiSdk.TyrooAdListener` in Activity or Fragment. A developer can decide whether he wants to use an `Activity` or `Fragment`.
 
@@ -79,7 +105,7 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
 
 ```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk.initialize() method.```
 
-### Step 2: Destroy SDK instance when user exits screen
+### Step 3: Destroy SDK instance when user exits screen
 
 You need to destroy SDK instance to prevent memory leaks whenever the user exits the ad screen.
 
