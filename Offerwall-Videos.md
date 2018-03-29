@@ -1,4 +1,4 @@
-## Prerequisite for rendering In Feed carousel video ads
+## Prerequisite for rendering In Offerwall video ads
 
 In order to display video ads at a certain placement, following methods need to be called. In case you have two placements inside an application where you want to display ads, then the entire set of methods need to be called again with the new placement id.
 
