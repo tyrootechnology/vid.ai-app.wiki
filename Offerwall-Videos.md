@@ -9,7 +9,7 @@ The first step toward displaying an In-feed video ad, You need to add `com.tyroo
 <com.tyroo.tva.sdk.AdView
         android:id="@+id/adView"
         android:layout_width="match_parent"
-        android:layout_height="300dp" />
+        android:layout_height="match_parent" />
 ```
 
 ### Step 2: Create an instance of AdView
