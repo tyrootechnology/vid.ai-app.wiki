@@ -71,10 +71,10 @@ Open your Java Activity/Fragment class file and create an instance of `AdView`
 
 ```Java
 import com.tyroo.tva.sdk.AdView;
-
+import com.tyroo.tva.interfaces.TyrooAdListener;
 .....
 
-public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooAdListener {
+public class MainActivity extends AppCompatActivity implements TyrooAdListener {
 
 private AdView adView;
 
@@ -107,10 +107,11 @@ Here is an example of how you can initialize the Vid.ai SDK and load ads.
 ```java
 import com.tyroo.tva.sdk.AdView;
 import com.tyroo.tva.sdk.ErrorCode;
+import com.tyroo.tva.interfaces.TyrooAdListener;
 import com.tyroo.tva.sdk.TyrooVidAiSdk;
 
 
-public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooAdListener {
+public class MainActivity extends AppCompatActivity implements TyrooAdListener {
 
      private AdView adView;
      private TyrooVidAiSdk tyrooVidAiSdk;
