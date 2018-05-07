@@ -1,32 +1,13 @@
-## Prerequisite for rendering Interstitial Video ads
+### Step 1. Load Interstitial Ads
 
-In order to display video ads at a certain placement, following methods need to be called. In case you have two placements inside an application where you want to display ads, then the entire set of methods need to be called again with the new placement id.
+Publishers need to first load the Video Ads before displaying it. 
 
-### Step 1. PreLoad Video Ads
-Publishers can pre-load the Video Ads to reduce the load time of the ads. 
+Publisher needs to decide where to load the ads based on the users actions/events. 
 
-Publisher needs to decide where to pre load the ads based on the users actions/events. 
+Example 1- If a publisher wish to display the video ads on home screen of the application. In such cases, a publisher should laod the video ads in application class or main activity or any event that occurs before the loading of home screen.
 
-Example 1- If a publisher wish to display the video ads on home screen of the application. In such cases, a publisher should pre-laod the video ads in application class or main activity or any event that occurs before the loading of home screen.
+Example 2:- If a publisher wish to display ads once the user has finished editing a video or an image, in such cases publisher can do loading of ads when the user has just started the editing event.
 
-Example 2:- If a publisher wish to display ads once the user has finished editing a video or an image, in such cases publisher can do preloading of ads when the user has just started the editing event.
-
-
-```Java
-private void preLoadRequest() {
-        TyrooVidAiSdk.preLoadAds(getApplicationContext(), "PLACEMENT_ID", "PACKAGE_NAME", true, new TyrooVidAiSdk.AdPreloadListener() {
-            @Override
-            public void onPreloadSuccess(String placementId) {
-                Log.d(TAG, "onPreloadSuccess: "+placementId);
-            }
-
-            @Override
-            public void onPreloadError(String errorMsg) {
-                Log.e(TAG,"onPreloadError: "+errorMsg);
-            }
-        });
-    }
-```
 
 ### Step 2: Initialize Vid.AI SDK and Display Ads
 
@@ -37,9 +18,10 @@ Here is the example how you can initialize the Vid.ai SDK.
 
 ```java
 import com.tyroo.tva.sdk.TyrooVidAiSdk;
+import com.tyroo.tva.interfaces.TyrooAdListener;
 
 
-public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.TyrooAdListener {
+public class MainActivity extends AppCompatActivity implements TyrooAdListener {
 
      private TyrooVidAiSdk tyrooVidAiSdk;
     
@@ -63,6 +45,9 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
     @Override
     public void onAdLoaded(String placementId) {
         Log.d(TAG, "onAdLoaded: " + placementId);
+        if (tyrooVidAiSdk.isAdLoaded()) {
+            tyrooVidAiSdk.showAds();
+        }
     }
 
     @Override
@@ -96,14 +81,30 @@ public class MainActivity extends AppCompatActivity implements TyrooVidAiSdk.Tyr
     }
 
     @Override
-    public void onFailure(String errorMsg) {
+    public void onFailure(int errorCode, String errorMsg) {
         Log.e(TAG, "onFailure: " + errorMsg);
+        switch (errorCode){
+            case ErrorCode.BAD_REQUEST:
+                //It may be due to some invalid/Blank value in the api request.
+                break;
+            case ErrorCode.NETWORK_ERROR:
+                //It may be due to slow/no internet connectivity.
+                break;
+            case ErrorCode.NO_INVENTORY:
+                //There is no fill.
+                break;
+            case ErrorCode.UNKNOWN:
+                //In case of any unexpected error or exception.
+                break;
+            default:
+
+        }
     }
 }
  ```  
 
 
-```Note: It’s important to use an Application Context instead of Activity context when calling TyrooVidAiSdk.initialize() method.```
+```Note: It is highly recommended to always call the showAds() method of the sdk after onAdLoaded() callback is invoked. Call showAds() only if isAdLoaded() returns true.```
 
 ### Step 3: Destroy SDK instance when user exits screen
 
@@ -112,8 +113,8 @@ You need to destroy SDK instance to prevent memory leaks whenever the user exits
 ```java
 @Override
 protected void onDestroy() {
+        super.onDestroy();
 	tyrooVidAiSdk.flush();
-	super.onDestroy();
 }
 ```
 
@@ -142,5 +143,5 @@ TyrooAdListener interface has following callback methods:
 ```onAdLeftApplication()```
 > Called when an ad leaves the application (e.g., to go to the browser).
 
-```onFailure(String errorMsg)```
+```onFailure(int errorCode, String errorMsg)```
 > This method is called when a request to fetch ads fails. The status message indicating the reason for failure is available as parameters.
