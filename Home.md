@@ -1,10 +1,15 @@
 VID.AI Android SDK
 =======================
-This guide and sample code intended for publishers who want to monetize an Android app with VID.AI SDK.
+This guide and sample code is intended for publishers who want to monetize their Android app with VID.AI SDK.
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
 
 For more information please see [the website](http://www.tyroo.com/)
+
+Download Demo APK File [here](http://rep.tyroo.com/SDK/vid.ai_demo.apk)
+
+## Changelog
+To see what has changed in recent versions of VID.AI SDK for Android, see the [CHANGELOG](CHANGELOG.md).
 
 ## How Does Video Monetisation Work
 Video Content consumption is growing on mobile and advertisers are spending huge dollar on video advertising. 50% of these videos are consumed on mobile. Focus on short format video has also increased as the average human span attention is less than 8 sec. Also there is in an interesting insight about video consumption, 98% of time Phones are used in portrait mode while consuming videos. Our video content cloud SDK gives access to Short format vertical and horizontal videos.Our Android native video player embedded in SDK supports VAST 4.0, VAST 3.0 and VAST 2.0 Inline Linear Ads.
@@ -15,7 +20,9 @@ Integrating the VID.AI Video Ads SDK into an app is the first step toward displa
 ### Requirements 
 - Use Android Studio 2.0 or higher
 - Target Android API level 16 or higher
-- Recommended: Please contact support@tyroo.com for register the application.
+
+### Register App
+- Please contact support@tyroo.com for register the application.
 
 ### Adding the SDK to your Project
 
@@ -24,7 +31,7 @@ Integrating the VID.AI Video Ads SDK into an app is the first step toward displa
 If you are using Gradle to build your Android applications, you can pull the latest version of the SDK from jCenter.
 
 
-**Step 1:** Include this in your top-level ```build.gradle``` file:
+Step 1: Include this in your top-level ```build.gradle``` file:
 
 ```groovy
 allprojects {
@@ -33,22 +40,22 @@ allprojects {
     }
 }
 ```
-**Step 2:** Add the following line to the dependencies element in your application module’s build.gradle.
+Step 2: Add the following line to the dependencies element in your application module’s build.gradle.
 
 ```groovy
-compile 'com.tyroo:vidai:1.1.2'
+compile 'com.tyroo:vidai:1.1.4'
 ```
-**Step 3:** Sync your Gradle project to ensure that the dependency is downloaded by the build system.
+Step 3: Sync your Gradle project to ensure that the dependency is downloaded by the build system.
 
 
 **Method 2:** Manual Download
 
-* Download the Vid.ai SDK AAR file from [here](http://rep.tyroo.com/SDK/vidai-release-1.1.2.aar)
+* Download the Vid.ai SDK AAR file from [here](http://rep.tyroo.com/SDK/vidai-release-1.1.4.aar)
 
 
 To manually include external or downloaded AAR file into your project create a directory named 'libs' into your app module.
 
-Lets say you have kept aar file in libs folder ( assume file name is vidai-release-1.1.2.aar ) then in app build.gradle specify following and click sync project with Gradle files. Open Project level build.gradle and add flatDir{dirs 'libs'} like did below
+Lets say you have kept aar file in libs folder ( assume file name is vidai-release-1.1.4.aar ) then in app build.gradle specify following and click sync project with Gradle files. Open Project level build.gradle and add flatDir{dirs 'libs'} like did below
 
 
 ```groovy
@@ -65,7 +72,7 @@ and now open app level build.grdle file and add .aar file
 
 ```groovy
 dependencies {
-       compile(name:'vidai-release-1.1.2', ext:'aar')
+       compile(name:'vidai-release-1.1.4', ext:'aar')
 }
 ```
 
@@ -83,7 +90,7 @@ To monetize with Tyroo Vid.AI SDK using AAR file, you must add the following dep
 ```
 * Okhttp
 ```groovy
- compile 'com.squareup.okhttp3:okhttp:3.9.0'
+ compile 'com.squareup.okhttp3:okhttp:3.10.0'
 ```
 * RecyclerView
 ```groovy
@@ -106,7 +113,7 @@ If everything goes well you will see library entry is made in build -> exploded-
 <dependency>
   <groupId>com.tyroo</groupId>
   <artifactId>vidai</artifactId>
-  <version>1.1.2</version>
+  <version>1.1.4</version>
   <type>pom</type>
 </dependency>
 ```
@@ -146,4 +153,4 @@ At Tyroo we're massive believers in feedback! Here are some common ways to share
   
 
 ## ProGuard Rules
-If you are using ProGuard you might need to add these [PROGUARD RULES](PROGUARD_RULES.md)
+If you are using ProGuard you might need to add these [PROGUARD RULES](PROGUARD_RULES.md).
